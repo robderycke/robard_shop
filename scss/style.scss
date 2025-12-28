@@ -1,0 +1,34 @@
+$color-primary: #1a1a1a;
+$color-accent: #d4af37;
+$transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+.c-nav-link {
+    font-weight: 600;
+    color: $color-primary !important;
+    &:hover { color: $color-accent !important; }
+}
+
+.c-btn {
+    padding: 12px 30px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    &--accent { background: $color-accent; color: white; &:hover { background: darken($color-accent, 10%); } }
+    &--primary { background: $color-primary; color: white; &:hover { background: $color-accent; } }
+}
+
+.c-card {
+    transition: $transition;
+    &__image-container { overflow: hidden; aspect-ratio: 1/1; }
+    &__img { width: 100%; height: 100%; object-fit: cover; transition: $transition; }
+    &:hover {
+        transform: translateY(-10px);
+        .c-card__img { transform: scale(1.1); }
+    }
+}
+
+.u-divider { width: 50px; height: 4px; border-radius: 2px; }

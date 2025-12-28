@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robard | Premium Tech Accessories</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="scss/style.css">
+</head>
+<body>
+
+    <header class="c-header sticky-top bg-white border-bottom shadow-sm">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light py-3">
+                <a class="navbar-brand fw-bold" href="#">ROBARD</a>
+                <div class="d-flex align-items-center gap-3 ms-auto order-lg-last">
+                    <a href="#" class="text-dark position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+                        <i class="bi bi-bag fs-5"></i>
+                        <span class="badge rounded-pill bg-dark position-absolute top-0 start-100 translate-middle js-cart-count">0</span>
+                    </a>
+                </div>
+                <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item"><a class="nav-link px-3" href="#">Home</a></li>
+                        <li class="nav-item"><a class="nav-link px-3" href="#products">Producten</a></li>
+                        <li class="nav-item"><a class="nav-link px-3" href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="c-hero d-flex align-items-center bg-dark text-white" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1512499617640-c74ae3a49dd5?auto=format&fit=crop&q=80&w=1920') center/cover; min-height: 60vh;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h1 class="display-3 fw-bold mb-4">Elite Protection.</h1>
+                        <p class="lead mb-5">Premium accessoires voor iPhone en AirPods.</p>
+                        <a href="#products" class="c-btn c-btn--accent">Shop Collectie</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="py-5 bg-light">
+            <div class="container">
+                <div class="row mb-5 text-center">
+                    <div class="col-12">
+                        <h2 class="display-5 fw-bold">Onze Selectie</h2>
+                        <div class="u-divider mx-auto bg-warning"></div>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <article class="c-card h-100 border-0 shadow-sm">
+                            <div class="c-card__image-container">
+                                <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&q=80&w=600" class="c-card__img" alt="Case">
+                            </div>
+                            <div class="card-body p-4 text-center">
+                                <h3 class="h5 fw-bold">Midnight Leather</h3>
+                                <p class="fw-bold fs-5">€39.95</p>
+                                <button class="btn btn-dark w-100 js-add-to-cart" data-id="1" data-name="Midnight Leather" data-price="39.95">In Winkelwagen</button>
+                            </div>
+                        </article>
+                    </div>
+                    </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-5 bg-white">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <div class="c-contact-card p-5 shadow-lg rounded-4">
+                            <h2 class="text-center mb-4">Contacteer Ons</h2>
+                            <form id="js-contact-form">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">Naam</label>
+                                    <input type="text" class="form-control bg-light border-0" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">E-mail</label>
+                                    <input type="email" class="form-control bg-light border-0" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">Bericht</label>
+                                    <textarea class="form-control bg-light border-0" rows="4" required></textarea>
+                                </div>
+                                <button type="submit" class="c-btn c-btn--primary w-100">Verstuur</button>
+                            </form>
+                            <div id="js-contact-feedback" class="d-none text-center py-3">
+                                <i class="bi bi-check-circle text-success fs-1"></i>
+                                <p>Bedankt! We nemen snel contact op.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content border-0">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Jouw Winkelmand</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="js-cart-list" class="list-group list-group-flush mb-3"></ul>
+                    <div class="d-flex justify-content-between fw-bold fs-5 p-2">
+                        <span>Totaal:</span>
+                        <span id="js-cart-total">€0.00</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button class="btn btn-link text-muted" id="js-clear-cart">Leegmaken</button>
+                    <button class="c-btn c-btn--primary">Afrekenen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
